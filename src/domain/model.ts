@@ -7,7 +7,7 @@ export interface MeasurementTemplate { id: string; garment: GarmentType; version
 export interface MeasurementProfile { id: string; customerId: string; templateId: string; values: Record<string, number> }
 export interface PresetSpecification { fieldId: string; value: string | number }
 export interface GarmentPreset { id: string; garment: GarmentType; version: number; specifications: PresetSpecification[] }
-export interface OrderItem { id: string; garment: GarmentType; quantity: number; unitPricePaise: number; measurements: Record<string, number>; templateVersion: number; preset?: GarmentPreset }
+export interface OrderItem { id: string; garment: GarmentType; quantity: number; unitPricePaise: number; measurements: Record<string, number>; templateVersion: number; preset?: GarmentPreset; measurementDetails?: { body: Record<string, number>; origins: Record<string, "manual" | "preset" | "previous">; demonstrationApproved: boolean } }
 export interface Payment { id: string; amountPaise: number; date: string; note: string }
 export interface Order { id: string; customerId: string; status: OrderStatus; archivedFrom?: 'pending' | 'completed'; orderDate: string; dueDate: string; notes: string; items: OrderItem[]; payments: Payment[] }
 export interface ShopSettings { theme: 'light' | 'dark'; language: 'en' | 'mr' | 'hi' }

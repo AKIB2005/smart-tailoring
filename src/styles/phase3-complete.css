@@ -1,0 +1,16 @@
+.body-measurements{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.body-measurements summary{cursor:pointer;font-weight:600}.body-measurements p{margin:12px 0}
+.measurement-origin{display:block;margin-top:5px;font-size:10px;color:var(--muted)}
+.demo-approval{display:flex;align-items:flex-start;gap:9px;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.demo-approval input{width:18px;height:18px;min-height:18px;margin:2px 0 0;flex:none}
+.measurement-preview .garment-art{filter:none}
+.preset-card.selected{transition:background-color .2s,border-color .2s,transform .2s}
+.measurement-mark.active .measurement-line{animation-duration:2.4s}
+.measurement-mark.active .measurement-tape{animation:tape-appear .3s ease-out}
+.rail nav a,.tabbar a{transition:color .2s ease,background-color .2s ease,transform .2s ease}
+.rail nav a:hover{transform:translateX(2px)}
+.dialog:not(.drawer){animation:dialog-appear .22s ease-out}
+.measurement-origin{transition:color .2s ease}.field-active .measurement-origin{color:var(--green)}
+@keyframes tape-appear{from{opacity:0}to{opacity:.85}}
+@keyframes dialog-appear{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.preset-card.selected,.rail nav a,.tabbar a,.measurement-origin{transition:none}.measurement-mark.active .measurement-tape,.dialog:not(.drawer){animation:none}.rail nav a:hover{transform:none}}
