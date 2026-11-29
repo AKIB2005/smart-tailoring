@@ -7,6 +7,11 @@ function storage(initial: Record<string,string> = {}): Storage {
   return { get length() { return values.size; }, clear: () => values.clear(), getItem: key => values.get(key) ?? null, key: index => [...values.keys()][index] ?? null, removeItem: key => { values.delete(key); }, setItem: (key,value) => { values.set(key,value); } };
 }
 describe('local data', () => {
+  it('separates development and demonstration stores', async () => {
+    const store = storage(); const dev = new LocalRepository(store, 'dev'); const demo = new LocalRepository(store, 'demo');
+    const data = await dev.load(); await dev.save({...data, customers:[{id:'c',name:'Synthetic Person',phone:'9999999999'}]});
+    expect((await demo.load()).customers).toEqual([]); expect((await dev.load()).customers).toHaveLength(1);
+  });
   it('rejects a stale tab instead of overwriting a saved order or payment', async () => {
     const store = storage(); const first = new LocalRepository(store); const second = new LocalRepository(store);
     const a = await first.load(); const b = await second.load();

@@ -1,0 +1,12 @@
+.language-select select{width:auto;min-height:40px;margin:0;padding:6px 26px 6px 9px;font-size:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:700px){.top-actions{gap:6px}.language-select select{max-width:92px}.tabbar a{min-width:0;text-align:center}}
+@font-face{font-family:'Noto Devanagari';src:url('./NotoSansDevanagari.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF}
+body{font-family:'Hanken Grotesk','Noto Devanagari','Segoe UI',sans-serif}
+h1,h2,h3{font-family:var(--display),'Noto Devanagari',sans-serif}
+.tabbar a,.rail nav a{line-height:1.4}
+.wizard label,.preset-manager label,.measurement-preview,.measurement-readout,.garment-card span{min-width:0;overflow-wrap:anywhere}
+.wizard-steps li{min-width:0;overflow-wrap:anywhere}
+.detail-grid .card,.receipt,.order-person>div,.toolbar label{min-width:0;overflow-wrap:anywhere}
+.receipt,.receipt h2,.receipt-footer,.receipt-total{font-family:'Noto Devanagari',var(--display)}
+.backup-row,.backup-row>div,.restore-review{min-width:0;overflow-wrap:anywhere}

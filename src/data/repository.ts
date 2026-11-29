@@ -19,19 +19,19 @@ export const STORAGE_KEY = 'smart-tailoring-v2-dev-v1';
 export interface Repository { load(): Promise<Data>; save(data: Data): Promise<Data> }
 export class LocalRepository implements Repository {
   private lastRead: string | null = null;
-  constructor(private storage: Storage = localStorage) {}
+  constructor(private storage: Storage = localStorage, private key: string = STORAGE_KEY) {}
   async load(): Promise<Data> {
     let raw: string | null;
-    try { raw = this.storage.getItem(STORAGE_KEY); } catch { throw new Error('Cannot read browser storage. Your data has not been changed.'); }
+    try { raw = this.storage.getItem(this.key); } catch { throw new Error('Cannot read browser storage. Your data has not been changed.'); }
     this.lastRead = raw;
     if (raw === null) return { version: 1, customers: [], orders: [], settings: { theme: 'light', language: 'en' } };
     try { return schema.parse(JSON.parse(raw)); } catch { throw new Error('Stored demo data is invalid. It has been preserved; do not clear browser storage.'); }
   }
   async save(data: Data): Promise<Data> {
     const valid = schema.parse(data);
-    try { if (this.storage.getItem(STORAGE_KEY) !== this.lastRead) throw new Error('Data changed in another tab. Reload before saving.'); } catch (error) { if (error instanceof Error && error.message.startsWith('Data changed')) throw error; throw new Error('Cannot check browser storage.'); }
+    try { if (this.storage.getItem(this.key) !== this.lastRead) throw new Error('Data changed in another tab. Reload before saving.'); } catch (error) { if (error instanceof Error && error.message.startsWith('Data changed')) throw error; throw new Error('Cannot check browser storage.'); }
     const serialized = JSON.stringify(valid);
-    try { this.storage.setItem(STORAGE_KEY, serialized); this.lastRead = serialized; } catch { throw new Error('Save failed. Check browser storage and try again.'); }
+    try { this.storage.setItem(this.key, serialized); this.lastRead = serialized; } catch { throw new Error('Save failed. Check browser storage and try again.'); }
     return valid;
   }
 }
