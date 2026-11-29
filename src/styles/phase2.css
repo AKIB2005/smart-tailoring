@@ -1,0 +1,29 @@
+/* Tailoring details and interaction polish */
+.measurement-mark .measurement-tape{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;opacity:0;transition:opacity .25s ease}
+.measurement-mark .measurement-line{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:.18;transition:opacity .25s ease,stroke .25s ease,stroke-width .25s ease}
+.measurement-mark.filled .measurement-line{opacity:.5}
+.measurement-mark.active .measurement-tape{opacity:.85}
+.measurement-mark.active .measurement-line{stroke:#42391b;stroke-width:1.5;stroke-dasharray:1 4;opacity:1;animation:tape-travel 1.2s linear infinite}
+@keyframes tape-travel{to{stroke-dashoffset:-10}}
+.measurement-preview{background-image:linear-gradient(color-mix(in srgb,var(--green) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--green) 5%,transparent) 1px,transparent 1px);background-size:20px 20px}
+.measurement-preview .garment-art{filter:drop-shadow(0 8px 8px #10282014)}
+.measurement-readout{min-width:0}
+.measurement-readout strong{overflow-wrap:anywhere}
+.measurement-studio .formgrid label{transition:color .2s ease,transform .2s ease}
+.measurement-studio .formgrid label:focus-within{transform:translateY(-2px)}
+.garment-card{overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.garment-card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 12px 24px -18px var(--green)}
+.garment-card:active{transform:scale(.98)}
+.garment-card .garment-art{transition:transform .25s ease}
+.garment-card:hover .garment-art{transform:rotate(-4deg) scale(1.06)}
+.card{box-shadow:var(--shadow),inset 0 1px #ffffff10}
+.studio-banner{background-image:radial-gradient(circle at 75% 20%,#43785a55,transparent 42%),linear-gradient(120deg,#123729,#1b4937)}
+.rail nav a.active{box-shadow:inset 3px 0 #d4af37}
+.wizard-steps .step-number{transition:background-color .25s,border-color .25s,color .25s,transform .25s}
+.wizard-steps .current .step-number{transform:scale(1.08)}
+.progress span{transition:width .5s cubic-bezier(.22,1,.36,1)}
+.alert{animation:feedback-in .25s ease-out}
+.notice .icon{animation:success-in .4s ease-out}
+@keyframes feedback-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes success-in{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.measurement-mark.active .measurement-line,.alert,.notice .icon{animation:none}.measurement-mark .measurement-line,.measurement-mark .measurement-tape,.measurement-studio .formgrid label,.garment-card,.garment-card .garment-art,.wizard-steps .step-number,.progress span{transition:none}}
